@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pig-batch
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pig-batch
+          image: aldonullacoottee/bda-batch:latest
+          imagePullPolicy: Always
+          env:
+            - {name: MONGO_HOST, value: mongo}
+            - {name: MONGO_DB, value: motion}
+          envFrom:
+            - secretRef: {name: mongo-credentials}

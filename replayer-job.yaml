@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: replayer
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: replayer
+          image: aldonullacoottee/bda-replayer:latest
+          imagePullPolicy: Always
+          env:
+            - {name: API_URL, value: "http://gateway/api/readings"}
+            - {name: BATCH, value: "10"}
+            - {name: DELAY, value: "0.05"}
+            - {name: MAX_ROWS, value: "0"}
